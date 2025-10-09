@@ -1,5 +1,7 @@
 print ('Welcome to the Grade Registry Program')
- 
+
+students = []
+
 while True:
     choice =input ("Would you like to add a new student Y/N\n")
  
@@ -23,11 +25,14 @@ while True:
             avg = 0
         student = avg
         print(name,"average GPA is", avg)
-   
+
+        students.append([name, avg])
+
     elif choice == "N":
         break
     else:
         print("Invalid please put Y or N")
+
 print("\nThis is the list of students in the system and their corresponding accumilative GPA")
-print (name,avg)
- 
+for student in students:
+    print(student[0], student[1])
